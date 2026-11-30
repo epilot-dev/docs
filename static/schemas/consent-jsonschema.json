@@ -84,10 +84,22 @@
       "type": "string",
       "description": "Contact Attribute: The contact attribute that holds this consent, consent_<topic>_<channel>. Unique and fixed."
     },
+    "published_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "description": "Published: When the consent was first published. Set by consent-api."
+    },
+    "legal_text_updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "description": "Text Last Changed: When the consent text was last changed. Set by consent-api."
+    },
     "double_opt_in": {
       "type": "boolean",
       "nullable": true,
-      "description": "Double Opt-in Required"
+      "description": "Double Opt-in"
     },
     "confirmation_email_template_id": {
       "type": "string",
