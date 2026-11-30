@@ -37,10 +37,15 @@
   "callback_requested": true,
   "phone_number": "string",
   "queue": "string",
-  "recording": {
-    "type": "link",
-    "title": "Visit Website",
-    "href": "https://example.com"
+  "recording_file": {
+    "$relation": [
+      {
+        "entity_id": "123e4567-e89b-12d3-a456-426614174000",
+        "_tags": [
+          "example"
+        ]
+      }
+    ]
   },
   "transcript": "string",
   "external_id": "string",
