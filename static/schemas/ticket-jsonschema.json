@@ -119,6 +119,62 @@
       "$ref": "#/definitions/LinkAttribute",
       "description": "Source"
     },
+    "chat_channel": {
+      "type": "string",
+      "enum": [
+        "website",
+        "portal",
+        null
+      ],
+      "nullable": true,
+      "description": "Chat Channel"
+    },
+    "chat_conversation_id": {
+      "type": "string",
+      "nullable": true,
+      "description": "Chat ID"
+    },
+    "chat_outcome": {
+      "type": "string",
+      "enum": [
+        "answered",
+        "needs_service",
+        "journey_submitted",
+        "journey_closed",
+        "chat_ended",
+        null
+      ],
+      "nullable": true,
+      "description": "Chat Outcome"
+    },
+    "chat_identification": {
+      "type": "string",
+      "enum": [
+        "anonymous",
+        "email_code",
+        "portal_login",
+        "identifiers",
+        null
+      ],
+      "nullable": true,
+      "description": "Chat Sign-in"
+    },
+    "chat_language": {
+      "type": "string",
+      "enum": [
+        "de",
+        "en",
+        null
+      ],
+      "nullable": true,
+      "description": "Chat Language"
+    },
+    "chat_started_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "description": "Chat Started At"
+    },
     "workflows": {
       "$ref": "#/definitions/WorkflowOverview"
     },

@@ -38,6 +38,12 @@
     "title": "Visit Website",
     "href": "https://example.com"
   },
+  "chat_channel": "website",
+  "chat_conversation_id": "string",
+  "chat_outcome": "answered",
+  "chat_identification": "anonymous",
+  "chat_language": "de",
+  "chat_started_at": "1970-01-01T00:00:00.000Z",
   "workflows": {
     "primary": {
       "id": "string",
