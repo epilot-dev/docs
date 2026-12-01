@@ -14,6 +14,7 @@ epilot provides multiple integration paths depending on your use case -- from hi
 | **[Integration Toolkit](/docs/integrations/integration-toolkit/overview)** | Standardized ERP integration with mapping, monitoring, and event-driven sync | Best for energy-sector ERP systems (SAP, Wilken, Schleupen) |
 | **[Batch API](/docs/integrations/batch-api)** | Execute multiple API calls in a single request | Best for bulk data operations and middleware with message quotas |
 | **[3rd Party Journeys](/docs/integrations/3rd-party-journeys)** | Submit data from external forms and frontends | Best for custom checkout flows and headless integrations |
+| **[HEMS Provider API](/docs/integrations/hems-provider-api)** | Connect a home energy management platform as the device layer behind epilot's HEMS experience | Best for HEMS and device-cloud partners |
 | **[Webhooks](/docs/integrations/webhooks)** | Receive real-time event notifications | Best for event-driven architectures |
 | **[Public APIs](/api)** | Direct API access to all platform capabilities | Best for custom integrations with full control |
 
