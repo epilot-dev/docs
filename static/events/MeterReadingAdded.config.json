@@ -2,7 +2,7 @@
   "event_name": "MeterReadingAdded",
   "event_title": "Meter Reading Added",
   "event_description": "Triggered for every meter reading added event",
-  "event_version": "2.2",
+  "event_version": "2.3",
   "event_tags": [
     "builtin",
     "erp",
@@ -441,7 +441,7 @@
           ],
           "additionalProperties": false
         },
-        "description": "Photos submitted with the committed readings (one per `meter_readings[].file_id`). Populated only on committed-reading events (`MeterReadingsAdded`, `ChangesetApplied`), so a pending reading that is later dismissed never delivers a file. Absent when no reading carried a photo or the file could not be loaded."
+        "description": "Photos submitted with the readings of this event (one per `meter_readings[].file_id` or `proposed_meter_readings[].file_id`). Populated on committed-reading events (`MeterReadingsAdded`, `ChangesetApplied`) and, for pending readings, on `ChangesetCreated`, so the photo can be sent as soon as the reading is submitted. Never populated on `ChangesetDismissed`. To send photos only for committed readings, filter on `activity_type`. Absent when no reading carried a photo or the file could not be loaded."
       },
       "required": false
     }

@@ -1,0 +1,44 @@
+{
+  "event_name": "OnDemandSyncBillingAccountRequested",
+  "event_title": "On-Demand Sync for Billing Account Requested",
+  "event_description": "Triggered when an on-demand synchronization for a billing account is requested by the customer or service agent.",
+  "event_version": "1.0",
+  "event_tags": [
+    "builtin",
+    "erp",
+    "sync",
+    "billing-account",
+    "automation"
+  ],
+  "schema_fields": {
+    "external_id": {
+      "json_schema": {
+        "type": "string"
+      },
+      "required": true,
+      "graph_source": "billing_account.external_id"
+    },
+    "billing_account_id": {
+      "json_schema": {
+        "type": "string"
+      },
+      "required": true,
+      "graph_source": "billing_account._id"
+    }
+  },
+  "entity_graph": {
+    "nodes": [
+      {
+        "id": "billing_account",
+        "schema": "billing_account",
+        "cardinality": "one"
+      }
+    ],
+    "edges": []
+  },
+  "automation_trigger": true,
+  "on_demand_sync": {
+    "entity_schema": "billing_account",
+    "seed_node": "billing_account"
+  }
+}
