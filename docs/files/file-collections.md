@@ -97,8 +97,48 @@ Global collections are stored as [taxonomy classifications](/docs/entities/taxon
 
 ## User Collections
 
-User collections are personal to the user who creates them. Create them from the Files area of any entity with the files capability, or via the [file collection facade API](/api/file).
+User collections are personal to the user who creates them and are not visible to other users. Create them from the Files area of any entity with the files capability, or via the [File API](#managing-user-collections-via-the-file-api).
 
 Each user collection is associated with a specific schema, letting you build custom file views per entity type.
 
 ![User File Collections](../../static/img/file/user-file-collections.png)
+
+### Managing user collections via the File API
+
+These endpoints always act on the collections of the calling user and need no additional grants.
+
+| Operation | Endpoint |
+|-----------|----------|
+| [`getUserSchemaFileCollections`](/api/file#tag/File-Collections/operation/getUserSchemaFileCollections) | `GET /v1/{slug}/collections` |
+| [`createUserSchemaFileCollection`](/api/file#tag/File-Collections/operation/createUserSchemaFileCollection) | `POST /v1/{slug}/collections` |
+| [`updateUserSchemaFileCollection`](/api/file#tag/File-Collections/operation/updateUserSchemaFileCollection) | `PUT /v1/{slug}/collections/{collectionSlug}` |
+| [`deleteUserSchemaFileCollection`](/api/file#tag/File-Collections/operation/deleteUserSchemaFileCollection) | `DELETE /v1/{slug}/collections/{collectionSlug}` |
+| [`getFilesInCollection`](/api/file#tag/File-Collections/operation/getFilesInCollection) | `GET /v1/entity/{id}/collections/{collectionSlug}/files` |
+
+`{slug}` is the schema slug (e.g. `opportunity`). `{collectionSlug}` is the short collection slug: the part after the `:` in the `slug` returned on creation, for example `contracts`. It is derived from the name (lowercased, with spaces replaced by `_`), and gets a random suffix when the user already has a collection with that slug, so always read it from the response.
+
+```
+POST /v1/opportunity/collections
+```
+
+```json title="Request body"
+{
+  "name": "Contracts",
+  "starred": false
+}
+```
+
+```json title="Response (200)"
+{
+  "id": "ef7d985c-2385-44f4-9c71-ae06a52264f8",
+  "slug": "_system_files_collection_opportunity_10234:contracts",
+  "name": "Contracts",
+  "starred": false,
+  "created_at": "2026-12-01T10:00:00.000Z",
+  "updated_at": "2026-12-01T10:00:00.000Z"
+}
+```
+
+Deleting a user collection does not delete the files in it.
+
+`getFilesInCollection` returns the files of one entity that are in one of the calling user's collections. It requires view permission on the entity and does not cover global collections.
