@@ -88,6 +88,8 @@ File collections organize documents within epilot. Two collection scopes exist:
 - **Global collections** — shared across all users and entities (e.g. company policies, standard contracts)
 - **User collections** — personal to a specific user within a schema context (e.g. working documents)
 
+See [File Collections](/docs/files/file-collections) for how to manage both through the File API.
+
 ## Working with Taxonomies
 
 ![Label Builder Details](../../static/img/label-builder-details.png)
