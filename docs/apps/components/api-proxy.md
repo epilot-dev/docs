@@ -115,6 +115,7 @@ Configure the **Token URL** — the OAuth token endpoint (e.g. `https://auth.exa
 ## What is forwarded
 
 - **Request headers**: only `Content-Type`, `Accept`, `Accept-Language`, `Accept-Encoding`, `Cache-Control`, `If-None-Match` and `If-Modified-Since` are passed on. The caller's `Authorization` header and cookies are never forwarded.
+- **Client information**: epilot adds `X-Forwarded-For` (the end user's IP address, a single address), `X-Forwarded-Host` (the epilot API host the caller used) and `X-Forwarded-Proto` (always `https`) to every request, plus `X-Epilot-App-Id`. These values are set by epilot from the connection itself. Any `X-Forwarded-*` or `Forwarded` header sent by the caller is discarded, so your API can rely on them, for example to rate-limit per end user. The IP address is personal data, so handle it in line with your privacy obligations.
 - **Extra headers**: static headers configured on the proxy (`headers` in the component configuration) are added to every request. Their values can use `{{option_key}}` placeholders.
 - **Timeouts**: the target has 25 seconds to answer; an OAuth token exchange has 10 seconds.
 - **Binary responses** are supported up to 4 MB.
