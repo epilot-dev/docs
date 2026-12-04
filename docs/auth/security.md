@@ -146,14 +146,7 @@ This role allows all entity actions but explicitly denies access to partner-owne
 
 ### Encryption at Rest
 
-All data stored in epilot is encrypted at rest using AWS-managed encryption:
-
-- **Amazon S3** — Server-side encryption with AWS KMS (SSE-KMS) with service-specific keys
-- **Amazon DynamoDB** — Encryption at rest enabled by default using AWS-owned keys
-- **Amazon Elasticsearch / OpenSearch** — Node-to-node encryption and encryption at rest enabled
-- **Amazon RDS / ClickHouse** — Encrypted storage volumes
-
-**AWS Key Management Service (KMS)** manages encryption keys with automatic rotation and IAM-based access controls.
+All data at rest is encrypted with AES-256. Encryption keys are managed by AWS Key Management Service (KMS) (AWS-owned or AWS-managed keys, depending on the service) and rotated automatically. Backups are encrypted with a dedicated KMS key (see [Write-Protected Backups](#write-protected-backups)).
 
 ### Encryption in Transit
 
@@ -251,6 +244,12 @@ Customer master data and operational records stored in epilot databases are prot
 - For accidental deletions or data corruption, the effective Recovery Point Objective (RPO) is approximately minutes.
 
 The target Recovery Time Objective (RTO) for core platform functionality is up to 10 hours, depending on the nature of the incident.
+
+### Write-Protected Backups
+
+In addition to point-in-time recovery, production databases and file storage are backed up with **AWS Backup**, the managed backup service of AWS. Backup copies are stored in a dedicated **backup vault**: a separate, encrypted storage location that is independent of the production databases. Backups in the vault are encrypted with a dedicated KMS key.
+
+The vault is write-protected: once a backup has been written, it cannot be changed or deleted before its retention period expires, not even by administrators with regular access rights. This protects backups against accidental deletion, tampering and ransomware.
 
 ### System-Wide Incident Recovery
 
