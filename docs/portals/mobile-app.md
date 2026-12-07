@@ -85,6 +85,22 @@ PORTAL_DOMAIN=kundenportal.twl.de npm run charge
 
 This injects the portal-specific configuration, assets, and web bundle into the native project, then builds platform binaries via Fastlane.
 
+### Publishing Under the Customer's Developer Accounts
+
+When a customer publishes under their own Apple and Google developer accounts, they invite epilot's shared publishing account **`apps@epilot.cloud`** to both stores:
+
+| Store | Requirements | Invite |
+|---|---|---|
+| **Apple App Store Connect** | Organization account verified with a D-U-N-S number; EU trader status (Digital Services Act) set, otherwise the app is not available in the EU | Users and Access → invite `apps@epilot.cloud` with the **Admin** role. The Account Holder also requests API access once (Users and Access → Integrations → App Store Connect API → Request Access) |
+| **Google Play Console** | Organization account verified with a D-U-N-S number | Invite `apps@epilot.cloud` and select **Make this user an account admin**. The invite is valid for 30 days |
+
+The customer also provides:
+
+- App name and app identifier (e.g. `de.firmenname.kundenportal`); the identifier cannot be changed after publishing
+- App icon as a 2048 × 2048 px PNG (plain logo with padding, no app or company name), optionally with a dark variant; the splash screen is generated from the logo and portal colors
+- Store listing content: name, short and full description, keywords, screenshots, category, age rating, support URL, privacy policy URL, and the privacy declarations ("App Privacy" on Apple, "Data safety" on Google)
+- A demo portal login with sample data for store reviewers, usable with a password only
+
 ## Bundle Update Lifecycle
 
 Web bundles follow the same release channels as the web portal:
