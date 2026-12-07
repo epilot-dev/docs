@@ -28,24 +28,25 @@ For custom CSS in general (where to write it, unsupported rules, examples), see
 
 ## Classes
 
-Spark's maintained classes start with `Spark-`. Most maintained Concorde classes have a Spark class with
-the same name and the new prefix:
+Spark's maintained classes are named like the Concorde classes they replace, with `Spark-` instead of
+`Concorde-`. Not every Concorde class has a Spark name yet; these do:
 
-| Concorde | Spark |
+| Spark class | Replaces |
 |---|---|
-| `Concorde-Button`, `Concorde-Button__Primary`, `Concorde-Button__Ghost` | `Spark-Button`, `Spark-Button__Primary`, `Spark-Button__Ghost` |
-| `Concorde-Card` | `Spark-Card` |
-| `Concorde-Topbar` | `Spark-Topbar` |
-| `Concorde-BlockHeading` | `Spark-BlockHeading`, with `Spark-BlockHeading__Title` and `Spark-BlockHeading__Subtitle` |
-| `Concorde-Products-Block` | `Spark-Products-Block` |
-| `Concorde-SingleChoice-Block` | `Spark-SingleChoice-Block` |
-| `Concorde-ActionBar-Block` | `Spark-ActionBar-Block` |
-| `Concorde-ProductTile` | no class: `.Spark-Products-Block [data-slot="product-tile"]` |
-
-Steps use `Spark-Step` and `Spark-StepHeader`.
+| `Spark-<Name>-Block`, e.g. `Spark-Products-Block`, `Spark-SingleChoice-Block` | the block wrappers, `Concorde-<Name>-Block` |
+| `Spark-Step`, `Spark-StepHeader`, `Spark-StepHeader__RequiredLabel` | `Concorde-Step` and its header |
+| `Spark-Topbar` | `Concorde-Topbar` |
+| `Spark-JourneyStepper`, `Spark-JourneyStepper__ProgressBar` | the journey's progress |
+| `Spark-Card`, `Spark-BlockContent` | `Concorde-Card`, the card around each block |
+| `Spark-BlockHeading`, `__Title`, `__Subtitle` | `Concorde-BlockHeading` |
+| `Spark-Button`, `__Primary`, `__Ghost`, `__Outlined` | `Concorde-Button` and its variants |
+| `Spark-ActionBar__BackButton`, `Spark-ActionBar__CTAButton` | the step's back and next buttons |
+| `Spark-ProductTile`, `Spark-ProductTile__Featured` | `Concorde-ProductTile`, `Concorde-ProductTile__Featured` |
+| `Spark-DatePicker__TextField`, `__Calendar`, `__Day` | `Concorde-DatePicker` |
+| `Spark-Typography`, `Spark-Typography__Heading`, `Spark-Eyebrow`, `Spark-Link`, `Spark-Icon` | the paragraph's text, headings, links and icons |
 
 Inner parts of a component that have no class are named with a `data-slot` attribute, for example
-`[data-slot="field"]`, `[data-slot="product-tile"]` or `[data-slot="radio-card"]`. Use a class or an
+`[data-slot="field"]`, `[data-slot="toggle"]` or `[data-slot="radio-card"]`. Use a class or an
 id where one exists, and a `data-slot` only below it.
 
 As in Concorde, don't use generated class names such as `._button_x7f3a`: they change with every
