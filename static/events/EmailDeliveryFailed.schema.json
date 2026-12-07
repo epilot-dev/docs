@@ -23,7 +23,7 @@
     "_event_version": {
       "type": "string",
       "description": "Schema version number",
-      "example": "1.0"
+      "example": "1.1"
     },
     "_event_source": {
       "type": "string",
@@ -179,12 +179,13 @@
       "enum": [
         "manual",
         "automation",
+        "campaign",
         "workflow",
         "partner",
         "bulk",
         "system"
       ],
-      "description": "Who sent the email: \"manual\" (a user in the inbox), \"automation\" (an automation, including the emails of a campaign), \"workflow\", \"partner\", \"bulk\" or \"system\". Absent when the sender was not recorded."
+      "description": "Who sent the email: \"manual\" (a user in the inbox), \"automation\" (an automation), \"campaign\" (an automation run of a campaign; its flow is the campaign's flow_id), \"workflow\", \"partner\", \"bulk\" or \"system\". Absent when the sender was not recorded."
     },
     "automation_flow_ids": {
       "type": "array",

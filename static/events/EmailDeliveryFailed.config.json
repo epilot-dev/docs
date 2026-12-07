@@ -2,7 +2,7 @@
   "event_name": "EmailDeliveryFailed",
   "event_title": "Email Delivery Failed",
   "event_description": "Triggered when an email sent from epilot bounces, is rejected, or cannot be sent. One event per failure notification. Carries message metadata (subject, tags, thread, related entities) for filtering; the message body and attachments are never included.",
-  "event_version": "1.0",
+  "event_version": "1.1",
   "event_tags": [
     "builtin",
     "messaging",
@@ -150,12 +150,13 @@
         "enum": [
           "manual",
           "automation",
+          "campaign",
           "workflow",
           "partner",
           "bulk",
           "system"
         ],
-        "description": "Who sent the email: \"manual\" (a user in the inbox), \"automation\" (an automation, including the emails of a campaign), \"workflow\", \"partner\", \"bulk\" or \"system\". Absent when the sender was not recorded."
+        "description": "Who sent the email: \"manual\" (a user in the inbox), \"automation\" (an automation), \"campaign\" (an automation run of a campaign; its flow is the campaign's flow_id), \"workflow\", \"partner\", \"bulk\" or \"system\". Absent when the sender was not recorded."
       },
       "required": false
     },
