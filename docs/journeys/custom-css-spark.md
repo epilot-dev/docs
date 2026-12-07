@@ -29,12 +29,15 @@ For custom CSS in general (where to write it, unsupported rules, examples), see
 ## Classes
 
 Spark's maintained classes are named like the Concorde classes they replace, with `Spark-` instead of
-`Concorde-`. Not every Concorde class has a Spark name yet; these do:
+`Concorde-`. Not every Concorde class has a Spark name: form controls such as inputs, checkboxes,
+switches and toggles are targeted by their `data-slot` (see below). These have one:
 
 | Spark class | Replaces |
 |---|---|
 | `Spark-<Name>-Block`, e.g. `Spark-Products-Block`, `Spark-SingleChoice-Block` | the block wrappers, `Concorde-<Name>-Block` |
 | `Spark-Step`, `Spark-StepHeader`, `Spark-StepHeader__RequiredLabel` | `Concorde-Step` and its header |
+| `Spark-Layout-Container`, `-Header`, `-Content`, `-Footer` | `Concorde-Layout-Container`, `-Header`, `-Content`, `-Footer` |
+| `Spark-Group-Layout` | `Concorde-Group-Layout` |
 | `Spark-Topbar` | `Concorde-Topbar` |
 | `Spark-JourneyStepper`, `Spark-JourneyStepper__ProgressBar` | the journey's progress |
 | `Spark-Card`, `Spark-BlockContent` | `Concorde-Card`, the card around each block |
