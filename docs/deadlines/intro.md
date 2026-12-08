@@ -10,6 +10,8 @@ description: "Calculate contract switching deadlines for power and gas in the Ge
 
 German energy market regulations impose strict deadlines for power and gas contract switching. Since June 2025, power contracts without minimum terms can switch within 24 hours. Gas switching takes 10-13 working days, with retrospective switches possible within six weeks for relocation and new registration scenarios.
 
+For background on the processes and the working-day calendar behind these deadlines, see [German Energy Market](/docs/energy-market/overview) and [Market Communication (MaKo)](/docs/energy-market/market-communication#deadlines).
+
 epilot provides two ways to calculate and validate these deadlines:
 
 - **Switching Deadlines API** -- a [REST API](/api/deadlines) that calculates and validates supplier switching deadlines for power and gas.
