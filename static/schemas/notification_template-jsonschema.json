@@ -88,6 +88,21 @@
       "nullable": true,
       "description": "Style: JSON string with style config"
     },
+    "category": {
+      "type": "string",
+      "enum": [
+        "invoices_payments",
+        "contract_tariff",
+        "outages_notices",
+        "requests",
+        "meter_readings",
+        "documents",
+        "news_offers",
+        null
+      ],
+      "nullable": true,
+      "description": "Category: Portal notification category. Empty = always sent, portal users cannot switch it off."
+    },
     "_files": {
       "$ref": "#/definitions/BaseRelation"
     },

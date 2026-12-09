@@ -62,6 +62,31 @@
       "nullable": true,
       "description": "Journey Type"
     },
+    "partial_used_in_count": {
+      "type": "number",
+      "nullable": true,
+      "description": "Used in"
+    },
+    "partial_behind_count": {
+      "type": "number",
+      "nullable": true,
+      "description": "Journeys behind"
+    },
+    "partial_latest_version": {
+      "type": "number",
+      "nullable": true,
+      "description": "Latest version"
+    },
+    "partial_requires_login": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Login required"
+    },
+    "partial_description": {
+      "type": "string",
+      "nullable": true,
+      "description": "Description"
+    },
     "access_mode": {
       "type": "string",
       "enum": [

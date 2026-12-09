@@ -15,6 +15,7 @@
   "portal_title": "string",
   "portal_message": "string",
   "style": "string",
+  "category": "invoices_payments",
   "_files": {
     "$relation": [
       {

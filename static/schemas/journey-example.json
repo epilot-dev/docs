@@ -12,6 +12,11 @@
   "journey_name": "string",
   "journey_id": "string",
   "journey_type": "string",
+  "partial_used_in_count": 0,
+  "partial_behind_count": 0,
+  "partial_latest_version": 0,
+  "partial_requires_login": true,
+  "partial_description": "string",
   "access_mode": "PUBLIC",
   "available_languages": [
     "string"
