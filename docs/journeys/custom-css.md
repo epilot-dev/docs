@@ -22,6 +22,10 @@ Custom CSS applies only to journeys (not the End Customer Portal or legacy desig
 
 If you plan to use Custom CSS with dark mode, see the [dark mode section](#dark-mode) below.
 
+:::tip
+Journeys in the new design (Spark) use `Spark-` class names. See [Custom CSS for the New Journey Design](/docs/journeys/spark-custom-css).
+:::
+
 ## Styling Structure
 
 ### HTML Structure
@@ -582,5 +586,6 @@ We’ve started supporting this migration process and recommend moving your jour
 
 ## Further Reading
 
+- [Custom CSS for the New Journey Design](/docs/journeys/spark-custom-css)
 - [Concorde Design tokens](/docs/ui-design/concorde-design-tokens)
 - [Concorde HTML Layout Overview](/docs/ui-design/concorde-html-structure)
