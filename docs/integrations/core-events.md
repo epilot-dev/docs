@@ -30,6 +30,8 @@ All events include these fields:
 - `_event_version`: Schema version number
 - `_event_source`: Source that triggered the event
 
+Events with [debounce](./event-debounce.md) switched on also carry `_debounce`, which tells how many entity changes the event merged and why it was published.
+
 ### Event Consumers
 
 Published events can be consumed in several ways:

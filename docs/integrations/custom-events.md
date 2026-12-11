@@ -131,6 +131,8 @@ A custom event needs at least one trigger source. They combine freely, except wh
 
 Purposes are filtered by **stable taxonomy classification IDs** (`purpose_filters`), not by classification names, so renaming a classification does not break the trigger. Each filter also carries a `display_name` snapshot for display.
 
+When one business change is written as several entity updates, an entity trigger fires once per update. [Debounce](./event-debounce.md) waits until the entity stops changing and publishes the event once, with the latest data.
+
 Setting `automation_trigger_only: true` restricts triggering to Automation with durable delivery and strict entity-readiness checks. It requires `automation_trigger: true`, `api_trigger: false`, no `entity_operation`, and an `automation_trigger_seed_node` naming a `cardinality: one` graph node.
 
 ### The published payload
@@ -164,7 +166,7 @@ A custom event payload is assembled in this order, with later parts overriding e
 }
 ```
 
-`_event_source` is `entity` for entity-change triggers, and the caller's `_trigger_source_type` (default `api`) for explicit triggers. The `operation` / `trigger_entity` / `activity_id` / `activity_type` block is present only for entity-change triggers. See [Core Events](./core-events.md#common-event-fields) for the common metadata fields.
+`_event_source` is `entity` for entity-change triggers, and the caller's `_trigger_source_type` (default `api`) for explicit triggers. The `operation` / `trigger_entity` / `activity_id` / `activity_type` block is present only for entity-change triggers. A [debounced](./event-debounce.md) event also carries `_debounce`. See [Core Events](./core-events.md#common-event-fields) for the common metadata fields.
 
 ## Build a custom event in epilot 360
 
@@ -197,7 +199,7 @@ stateDiagram-v2
 Three rules follow from this:
 
 - **A draft is not immutable.** It has no consumers yet, so `PUT /v1/events/{event_name}` replaces its whole definition. The event name is its identity and cannot change.
-- **Publishing freezes version 1.0.** After publishing, only the activation overlay — `enabled`, `auto_trigger` and `success_criteria` — can change, through `PATCH /v1/events/{event_name}`.
+- **Publishing freezes version 1.0.** After publishing, only the activation overlay — `enabled`, `auto_trigger`, `success_criteria` and [`debounce`](./event-debounce.md) — can change, through `PATCH /v1/events/{event_name}`.
 - **Deprecation is one-way.** A deprecated event is disabled, never fires again, and cannot be restored.
 
 ### Status, `enabled` and `auto_trigger`
