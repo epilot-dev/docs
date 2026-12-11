@@ -92,6 +92,16 @@
       "nullable": true,
       "description": "Add New Recipients Automatically"
     },
+    "marketing": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Marketing Campaign"
+    },
+    "consent_definition_id": {
+      "type": "string",
+      "nullable": true,
+      "description": "Consent"
+    },
     "target": {
       "$ref": "#/definitions/BaseRelation",
       "description": "Target"
