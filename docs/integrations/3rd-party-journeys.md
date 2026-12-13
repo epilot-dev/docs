@@ -23,7 +23,7 @@ The examples also cover:
 
 ## Method 1: Using Submission API (Simple)
 
-[[Postman Collection](/downloads/simple-submission.postman_collection.json.zip)]
+[[Postman Collection](pathname:///downloads/simple-submission.postman_collection.json.zip)]
 
 The simplest approach: use the [Submission API](/api/submission) and configure an [Automation](/docs/automation/intro) to create entities, trigger emails, and start workflows.
 
@@ -162,7 +162,7 @@ Refer to the [Automation documentation](/docs/automation/intro) for details.
 
 ## Method 2: Direct API usage (Advanced)
 
-[[Postman Collection](/downloads/api-journey.postman_collection.json.zip)]
+[[Postman Collection](pathname:///downloads/api-journey.postman_collection.json.zip)]
 
 For more control, use epilot APIs directly to create business objects and trigger actions instead of relying on automations.
 

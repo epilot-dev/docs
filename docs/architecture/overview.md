@@ -29,7 +29,7 @@ The backend is composed of independent **microservices** deployed as Lambda func
 
 The frontend consists of multiple **independently deployable applications** — the epilot 360 portal (a single-spa micro-frontend SPA), embeddable journey frontends, and white-label end-user portals — all built with React or Svelte and sharing the Volt UI design system.
 
-[![System Architecture Diagram](../../static/img/system-architecture.jpg)](../../static/img/system-architecture.jpg)
+[![System Architecture Diagram](../../static/img/system-architecture.jpg)](pathname:///img/system-architecture.jpg)
 
 ## Tech Stack
 
