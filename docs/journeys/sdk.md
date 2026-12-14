@@ -155,20 +155,21 @@ All configuration methods are chainable and return the `Embedding` instance. Cal
 
 ### Configuration methods
 
-| Method                         | Type                          | Default    | Description                                                                                                                                                                            |
-| ------------------------------ | ----------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.mode(value)`                 | `"inline"` \| `"full-screen"` | `"inline"` | The display mode. `"inline"` renders within the page flow. `"full-screen"` renders as an overlay.                                                                                      |
-| `.topBar(value)`               | `boolean`                     | `true`     | Whether to show the top navigation bar. Only applies to `inline` mode — in `full-screen` mode the top bar is always visible and cannot be hidden.                                      |
-| `.scrollToTop(value)`          | `boolean`                     | `true`     | Whether to scroll to the top of the Journey on step navigation.                                                                                                                        |
-| `.closeButton(value)`          | `boolean`                     | `true`     | Whether to show the close button in the top bar.                                                                                                                                       |
-| `.lang(value)`                 | `"de"` \| `"en"` \| `"fr"`    | -          | **Deprecated. Will be removed in a future version.** Overrides the Journey UI language. Set the language in the Journey Builder instead.                                               |
-| `.canary()`                    | -                             | -          | Uses the canary release channel for the web component script instead of stable. See [Release Channels](#release-channels).                                                             |
-| `.contextData(value)`          | `ContextData`                 | -          | Additional key-value data passed to the Journey and included with the submission. Accepts `string` or `number` (coerced). See [Context Data](#context-data).                           |
-| `.dataInjectionOptions(value)` | `DataInjectionOptions`        | -          | Pre-fills Journey fields and controls the starting step. See [Data Injection](#data-injection).                                                                                        |
-| `.name(value)`                 | `string`                      | -          | Accessible name for the embedded Journey. Sets the iframe's `name` and `title` attributes; sets `title` on the `<epilot-journey>` host element.                                        |
-| `.id(value)`                   | `string`                      | -          | Sets the `id` attribute on the embedded element. Call before the placement method for iframe embeds. See [Setting a stable id](#setting-a-stable-id).                                  |
-| `.testId(value)`               | `string`                      | -          | Sets `data-testid` on the embedded element for test tooling (RTL, Playwright, etc.). Off by default.                                                                                   |
-| `.isFullScreenEntered(value)`  | `boolean`                     | -          | Controls whether the Journey is visible in full-screen. Can be called before embedding (sets initial state) or after (updates the live element). See [Full-Screen](#full-screen-mode). |
+| Method                         | Type                          | Default    | Description                                                                                                                                                                                                       |
+| ------------------------------ | ----------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.mode(value)`                 | `"inline"` \| `"full-screen"` | `"inline"` | The display mode. `"inline"` renders within the page flow. `"full-screen"` renders as an overlay.                                                                                                                 |
+| `.topBar(value)`               | `boolean`                     | `true`     | Whether to show the top navigation bar. Only applies to `inline` mode — in `full-screen` mode the top bar is always visible and cannot be hidden.                                                                 |
+| `.scrollToTop(value)`          | `boolean`                     | `true`     | Whether to scroll to the top of the Journey on step navigation.                                                                                                                                                   |
+| `.closeButton(value)`          | `boolean`                     | `true`     | Whether to show the close button in the top bar.                                                                                                                                                                  |
+| `.lang(value)`                 | `"de"` \| `"en"` \| `"fr"`    | -          | **Deprecated. Will be removed in a future version.** Overrides the Journey UI language. Set the language in the Journey Builder instead.                                                                          |
+| `.canary()`                    | -                             | -          | Uses the canary release channel for the web component script instead of stable. See [Release Channels](#release-channels).                                                                                        |
+| `.designId(value)`             | `string`                      | -          | Renders the Journey with this design instead of its own. Only designs of the Journey's organization apply; any other id is ignored and the Journey keeps its own design. See [Design Override](#design-override). |
+| `.contextData(value)`          | `ContextData`                 | -          | Additional key-value data passed to the Journey and included with the submission. Accepts `string` or `number` (coerced). See [Context Data](#context-data).                                                      |
+| `.dataInjectionOptions(value)` | `DataInjectionOptions`        | -          | Pre-fills Journey fields and controls the starting step. See [Data Injection](#data-injection).                                                                                                                   |
+| `.name(value)`                 | `string`                      | -          | Accessible name for the embedded Journey. Sets the iframe's `name` and `title` attributes; sets `title` on the `<epilot-journey>` host element.                                                                   |
+| `.id(value)`                   | `string`                      | -          | Sets the `id` attribute on the embedded element. Call before the placement method for iframe embeds. See [Setting a stable id](#setting-a-stable-id).                                                             |
+| `.testId(value)`               | `string`                      | -          | Sets `data-testid` on the embedded element for test tooling (RTL, Playwright, etc.). Off by default.                                                                                                              |
+| `.isFullScreenEntered(value)`  | `boolean`                     | -          | Controls whether the Journey is visible in full-screen. Can be called before embedding (sets initial state) or after (updates the live element). See [Full-Screen](#full-screen-mode).                            |
 
 ### Injection methods
 
@@ -196,13 +197,47 @@ These are called on the `Embedding` instance returned by an injection method, fo
 
 Called on `$epilot` itself (or on a `new Epilot(options)` instance when using the npm package).
 
-| Method         | Description                                                                                                                                                                                                                       |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.embed(id)`   | Returns a new `Embedding` builder for the given Journey id.                                                                                                                                                                       |
-| `.init()`      | Returns a fresh `Epilot` instance. Optional. `new Epilot(options)` does the same thing.                                                                                                                                           |
-| `.onReady(cb)` | Invokes `cb` with the SDK instance as soon as the SDK is ready. Safe to call before the bundle has loaded when using the [async CDN install](#option-2--asynchronous-cdn-with-onready); callbacks are queued and drained on load. |
+| Method                   | Description                                                                                                                                                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.embed(id)`             | Returns a new `Embedding` builder for the given Journey id.                                                                                                                                                                                                                     |
+| `.init()`                | Returns a fresh `Epilot` instance. Optional. `new Epilot(options)` does the same thing.                                                                                                                                                                                         |
+| `.onReady(cb)`           | Invokes `cb` with the SDK instance as soon as the SDK is ready. Safe to call before the bundle has loaded when using the [async CDN install](#option-2--asynchronous-cdn-with-onready); callbacks are queued and drained on load.                                               |
+| `.preload(id, options?)` | Loads the web component and the Journey's code, configuration and design ahead of `.asWebComponent()`, so a Journey placed later (on a click, after consent) shows at once. `options`: `designId`, `lang`, `channel` (`"stable"` or `"canary"`). See [Preloading](#preloading). |
 
 ## Scenarios
+
+### Design Override
+
+Embed a Journey with another design of the same organization, e.g. to match the page it is placed on:
+
+```js
+$epilot
+  .embed('<journey-id>')
+  .asWebComponent()
+  .designId('<design-id>')
+  .append('#embed-target')
+```
+
+The design is looked up in the Journey's organization. When it is not found there, the Journey renders with its own design. The same works for iframes (`.asIframe()`), for the web component (`design-id` attribute) and for direct links (`?designId=`).
+
+### Preloading
+
+When a Journey is placed only later, for example when a visitor clicks a button, preload it when the page loads:
+
+```js
+$epilot.preload('<journey-id>')
+
+document.querySelector('#open-journey').addEventListener('click', () => {
+  $epilot
+    .embed('<journey-id>')
+    .asWebComponent()
+    .mode('full-screen')
+    .isFullScreenEntered(true)
+    .append('body')
+})
+```
+
+Pass the same `designId` (and `lang` or `channel`) to `.preload()` that the embed uses. Preloading only applies to the web component.
 
 ### Inline
 
