@@ -51,7 +51,7 @@ The [automation chain](/docs/automation/event-catalog-trigger#loop-prevention) o
 
 A quiet period is an estimate of how long the changes of one business change take. An automation with slow actions in between, such as a webhook call before the next entity mapping, can exceed it, and the event is then published before the automation has finished.
 
-With `wait_for_automations: true`, the burst also stays open while the automation runs that made its changes are in progress. The event is published as soon as the last of them has finished and the quiet period has passed, without waiting for the quiet period to restart. A run counts as finished when it succeeds, fails, is cancelled or is paused, for example to wait for a manual task or a schedule. The maximum wait still applies, so a long-running automation cannot hold the event back beyond it.
+With `wait_for_automations: true`, the burst also stays open while the automation runs that made its changes are in progress. Once the last of them has finished, the quiet period counts from when its changes have arrived: entity changes reach the event catalog a few seconds after they are written, so a run can finish before its last changes arrive. A run counts as finished when it succeeds, fails, is cancelled or is paused, for example to wait for a manual task or a schedule. A change the run makes after such a pause starts a new burst. The maximum wait still applies, so a long-running automation cannot hold the event back beyond it.
 
 Changes made outside an automation, such as edits in epilot 360 or calls to the Entity API, use the quiet period only.
 
