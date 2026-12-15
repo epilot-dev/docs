@@ -127,13 +127,13 @@ When no `@epilot/concorde-elements` import is left, remove the package with `npm
 
 Spark UI adds to the size of your bundle. Check it against the [bundle size limits](../components/custom-journey-block.md#performance-considerations) after the build.
 
-#### 4. Keep the stylesheet inside your block
+#### 4. Know how the journey shows your block
 
-:::caution
-Spark UI's stylesheet is global: it resets default browser styles and sets its design tokens on the page. Loaded into the journey's own page, it would change how the journey looks.
-:::
+Spark UI's stylesheet is global: it resets default browser styles and sets its design tokens on the page. So that it cannot change how the journey looks, the journey shows a block whose bundle contains Spark UI's stylesheet in a frame of its own. You do not have to set anything up for this, but three things follow from it:
 
-A block from an app that registers its custom element **without a shadow root** can be rendered by the journey in an iframe, where its styles stay inside the block. Before you publish, open a journey with your block in development mode and check that the block sits in an iframe. If it is rendered directly in the journey's page, do not ship the Spark UI stylesheet yet.
+- **Add the stylesheet when the bundle loads.** The setup above does: `vite-plugin-css-injected-by-js` adds it as soon as `bundle.js` runs. The journey looks for it at that moment.
+- **Leave room for popups.** The frame is as tall as your block, so a popup that opens downward (a select, a date picker) has no room unless your block makes it. The generated Autocomplete keeps room for its options while they are open.
+- **Build the block as an app.** The older Custom block, where the bundle URL is entered in the block settings, is not shown in a frame. Do not ship Spark UI's stylesheet in one.
 
 ### What stays the same
 
