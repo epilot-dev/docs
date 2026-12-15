@@ -43,12 +43,16 @@ npx @epilot/concorde-to-spark --dry   # show what would change
 npx @epilot/concorde-to-spark         # rewrite the files under src/
 ```
 
-It rewrites the components that map one to one:
+It rewrites these components:
 
 | Concorde | Spark UI | What is rewritten |
 | --- | --- | --- |
 | `ThemeProvider` | `Theme` | `theme` becomes the journey's color, radius and font |
 | `Button` | `Button` | `label`, `leftIcon` and `rightIcon` become children; `variant`, `isDisabled`, `fullWidth` |
+| `Input`, `Textarea` | `Field` around `Input` / `Textarea` | `label`, `helperText`, `isError`, `isDisabled` and `isRequired` become the parts and state of a `Field`; an `Input`'s adornments go into an `InputGroup` |
+| `Autocomplete` | a generated component | Your code stays as it is. The codemod adds an Autocomplete built from Spark UI that takes Concorde's props for picking one option |
+| `List`, `ListItem`, `ListItemContent`, `ListItemAdornment` | `List` and its parts | A row with `onClick` becomes a button; adornments become the leading or trailing part of the row |
+| `Menu`, `MenuItem`, `MenuItemContent`, `MenuItemAdornment` | `List` and its parts | Rendered as a list, without the arrow-key navigation of a listbox |
 | `Card` | `Card` | `variant` |
 | `Checkbox`, `Switch` | `Checkbox`, `Switch` | `onChange`, `isDisabled`, `isRequired` |
 | `Divider` | `Separator` | name |
@@ -56,20 +60,40 @@ It rewrites the components that map one to one:
 | `LinearProgress` | `Progress` | name |
 | `CircularProgress` | `Spinner` | name |
 
-It also adds two files to your project: `journey-theme`, a small helper that turns the journey's `theme` into Spark UI theme props, and `spark.css`, the stylesheet a block on Spark UI imports once.
+For example, an input with a label and an error message:
+
+```tsx title="Before"
+<Input label="Name" helperText={error} isError={Boolean(error)} isRequired />
+```
+
+```tsx title="After"
+<Field>
+  <FieldLabel required>Name</FieldLabel>
+  <Input required />
+  {Boolean(error) ? <FieldError>{error}</FieldError> : <FieldDescription>{error}</FieldDescription>}
+</Field>
+```
+
+It also adds the files the rewritten code imports, next to your sources. They are yours to change:
+
+- `journey-theme`: turns the journey's `theme` into Spark UI theme props
+- `journey-autocomplete`: the generated Autocomplete, if your block uses one
+- `spark.css`: the stylesheet a block on Spark UI imports once
 
 #### 2. Finish what the report lists
 
 Everything the codemod cannot decide is reported, never guessed:
 
 ```text title="Example report"
-1 place to finish by hand:
-  src/ProviderAutocomplete.tsx:2  Autocomplete: Built from parts instead of options and render props (@epilot/spark-ui/autocomplete, @epilot/spark-ui/combobox)
+2 places to finish by hand:
+  src/Offer.tsx:3  Tooltip: Tooltip, TooltipTrigger and TooltipContent (@epilot/spark-ui/tooltip)
+  src/ProviderAutocomplete.tsx:137  Autocomplete: triggerProps: Not supported by the generated Autocomplete; remove it or extend journey-autocomplete
 ```
 
-- A component whose Spark UI counterpart is built differently (`TextField`, `Autocomplete`, `Modal`, `Dropdown`, `DatePicker`, …) keeps its Concorde import. The report names the Spark UI module to use instead.
-- A prop without a Spark UI equivalent stays where it is, so your type check fails on that line instead of the block changing silently.
+- A component whose Spark UI counterpart is built differently (`Modal`, `Dropdown`, `DatePicker`, `Tooltip`, `NumberInput`, …) keeps its Concorde import. The report names the Spark UI module to use instead.
+- A prop without a Spark UI equivalent stays where it is, so your type check fails on that line instead of the block changing silently. The same goes for a prop the generated Autocomplete does not take, such as `isMulti` or `freeSolo`.
 - `ThemeProvider` stays as long as any Concorde component is left, because those components need it. Run the codemod again once they are gone.
+- The generated Autocomplete names its icon buttons in English. Pass translated names with `clearLabel`, `openLabel` and `loadingLabel`.
 
 Concorde and Spark UI can live in one block while you finish. The [Spark UI documentation](https://spark-ui.epilot.io/docs/ui) has the API of every component.
 
@@ -100,6 +124,8 @@ import './spark.css'
 ```
 
 When no `@epilot/concorde-elements` import is left, remove the package with `npm uninstall @epilot/concorde-elements`.
+
+Spark UI adds to the size of your bundle. Check it against the [bundle size limits](../components/custom-journey-block.md#performance-considerations) after the build.
 
 #### 4. Keep the stylesheet inside your block
 
