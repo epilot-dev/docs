@@ -51,6 +51,10 @@ It rewrites these components:
 | `Button` | `Button` | `label`, `leftIcon` and `rightIcon` become children; `variant`, `isDisabled`, `fullWidth` |
 | `Input`, `Textarea` | `Field` around `Input` / `Textarea` | `label`, `helperText`, `isError`, `isDisabled` and `isRequired` become the parts and state of a `Field`; an `Input`'s adornments go into an `InputGroup` |
 | `Autocomplete` | a generated component | Your code stays as it is. The codemod adds an Autocomplete built from Spark UI that takes Concorde's props for picking one option |
+| `NumberInput` | a generated component | Your code stays as it is. The codemod adds a NumberInput built from Spark UI around `react-number-format` |
+| `RadioGroup`, `Radio` | `RadioGroup`, `Radio` | A Radio's `label` becomes a `label` element around it; `onChange`, `isDisabled`, `isRequired` |
+| `ToggleGroup`, `ToggleGroupItem`, `ToggleButton` | `ToggleGroup`, `Toggle` | `type` becomes `multiple`; a single choice still hands your code one value |
+| `Typography` | the HTML element with Spark UI's text classes | `as="h2" variant="secondary"` becomes `<h2 className="text-2xl font-bold text-gray-light">` |
 | `List`, `ListItem`, `ListItemContent`, `ListItemAdornment` | `List` and its parts | A row with `onClick` becomes a button; adornments become the leading or trailing part of the row |
 | `Menu`, `MenuItem`, `MenuItemContent`, `MenuItemAdornment` | `List` and its parts | Rendered as a list, without the arrow-key navigation of a listbox |
 | `Card` | `Card` | `variant` |
@@ -77,7 +81,7 @@ For example, an input with a label and an error message:
 It also adds the files the rewritten code imports, next to your sources. They are yours to change:
 
 - `journey-theme`: turns the journey's `theme` into Spark UI theme props
-- `journey-autocomplete`: the generated Autocomplete, if your block uses one
+- `journey-autocomplete` and `journey-number-input`: the generated Autocomplete and NumberInput, if your block uses them
 - `spark.css`: the stylesheet a block on Spark UI imports once
 
 #### 2. Finish what the report lists
@@ -90,7 +94,7 @@ Everything the codemod cannot decide is reported, never guessed:
   src/ProviderAutocomplete.tsx:137  Autocomplete: triggerProps: Not supported by the generated Autocomplete; remove it or extend journey-autocomplete
 ```
 
-- A component whose Spark UI counterpart is built differently (`Modal`, `Dropdown`, `DatePicker`, `Tooltip`, `NumberInput`, …) keeps its Concorde import. The report names the Spark UI module to use instead.
+- A component whose Spark UI counterpart is built differently (`Modal`, `Dropdown`, `DatePicker`, `Tooltip`, …) keeps its Concorde import. The report names the Spark UI module to use instead.
 - A prop without a Spark UI equivalent stays where it is, so your type check fails on that line instead of the block changing silently. The same goes for a prop the generated Autocomplete does not take, such as `isMulti` or `freeSolo`.
 - `ThemeProvider` stays as long as any Concorde component is left, because those components need it. Run the codemod again once they are gone.
 - The generated Autocomplete names its icon buttons in English. Pass translated names with `clearLabel`, `openLabel` and `loadingLabel`.
@@ -105,6 +109,8 @@ The report ends with the remaining steps:
 npm install motion@^13
 npm install @epilot/spark-ui tailwindcss @tailwindcss/vite tw-animate-css
 ```
+
+The report lists the exact commands for your block. A block with a NumberInput also needs `react-number-format`.
 
 Install `motion` first: Concorde depends on an older version, and npm cannot resolve both in one step.
 
