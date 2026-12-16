@@ -20,6 +20,11 @@
   "portal_id": "string",
   "editor_type": "standard",
   "design_id": "string",
+  "template_type": "partial",
+  "partial_type": "header",
+  "partial_ids": [
+    "string"
+  ],
   "_files": {
     "$relation": [
       {

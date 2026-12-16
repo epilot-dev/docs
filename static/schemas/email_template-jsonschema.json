@@ -111,6 +111,34 @@
       "nullable": true,
       "description": "Design ID"
     },
+    "template_type": {
+      "type": "string",
+      "enum": [
+        "partial",
+        null
+      ],
+      "nullable": true,
+      "description": "Template type"
+    },
+    "partial_type": {
+      "type": "string",
+      "enum": [
+        "header",
+        "footer",
+        "other",
+        null
+      ],
+      "nullable": true,
+      "description": "Partial type"
+    },
+    "partial_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "nullable": true,
+      "description": "Partials used"
+    },
     "_files": {
       "$ref": "#/definitions/BaseRelation"
     },
