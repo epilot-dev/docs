@@ -139,7 +139,9 @@ Each token reads its old design name first, so a `--concorde-` token set on `:ro
 }
 ```
 
-The old name only reaches the new design when it is set on `:root` or `html`: the journey token reads it on `.journey-spark`, so a `--concorde-` token set on a block or button doesn't reach it. The old names are kept so existing stylesheets keep working; use the `--spark-journey-` names for new rules.
+The old name only reaches the new design when it is set on `:root` or `html`: the journey token reads it on `.journey-spark`, so a `--concorde-` token set on a block or button doesn't reach it. On designs made in the new Design Builder, the design's own settings win over the old names. The old names are kept so existing stylesheets keep working; use the `--spark-journey-` names for new rules.
+
+Setting `--spark-journey-primary` recolours everything that uses the primary colour: buttons, selected choices, checked boxes and the progress bar. To change a single shade of the new design's colour scale instead, set it on `.journey-spark` too, e.g. `--spark-9` for the solid primary fill. No `!important` is needed.
 
 | Journey token | Old design name |
 | --- | --- |
