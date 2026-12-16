@@ -11,6 +11,12 @@
   "_automation_chain": [
     "string"
   ],
+  "_debounce": {
+    "changes": 1,
+    "first_change_at": "1970-01-01T00:00:00.000Z",
+    "last_change_at": "1970-01-01T00:00:00.000Z",
+    "fired_by": "quiet_period"
+  },
   "_has_pending_changesets": true,
   "_changeset_edit_modes": [
     "string"
