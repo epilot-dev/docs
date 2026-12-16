@@ -27,7 +27,7 @@ The first matching change to an entity starts a **burst**. Every further matchin
 | `max_wait` | The maximum wait (`max_wait_seconds`) has passed since the first change of the burst. An entity that keeps changing cannot hold the event back indefinitely. |
 | `automations_finished` | With [`wait_for_automations`](#wait-for-automations), the automation runs that made the burst's changes have all finished, and the quiet period has passed. |
 
-A burst belongs to one event and one entity: the entity that triggers the event, the root of its entity graph. Changes to different entities debounce independently, and so do different events watching the same entity. Only changes that match the event's trigger join a burst: the watched attributes, attribute values and purposes still apply to every change.
+A burst belongs to one event and one entity: the entity that triggers the event, the root of its entity graph. Changes to different entities debounce independently, and so do different events watching the same entity. Only changes that match the event's trigger join a burst: the watched attributes, attribute values and purposes still apply to every change. An attribute value filter matches the value a change sets.
 
 For a quiet period of 10 seconds, the example above plays out as follows:
 
@@ -51,7 +51,7 @@ The [automation chain](/docs/automation/event-catalog-trigger#loop-prevention) o
 
 A quiet period is an estimate of how long the changes of one business change take. An automation with slow actions in between, such as a webhook call before the next entity mapping, can exceed it, and the event is then published before the automation has finished.
 
-With `wait_for_automations: true`, the burst also stays open while the automation runs that made its changes are in progress. Once the last of them has finished, the quiet period counts from when its changes have arrived: entity changes reach the event catalog a few seconds after they are written, so a run can finish before its last changes arrive. A run counts as finished when it succeeds, fails, is cancelled or is paused, for example to wait for a manual task or a schedule. A change the run makes after such a pause starts a new burst. The maximum wait still applies, so a long-running automation cannot hold the event back beyond it.
+With `wait_for_automations: true`, the burst also stays open while the automation runs that made its changes are in progress. Entity changes reach the event catalog seconds after they are written, so a run can finish before its last changes arrive. Once the last of the runs has finished, the quiet period therefore counts from at least 30 seconds after its end, or from later when its changes took longer to arrive. The event is published no sooner than 30 seconds plus the quiet period after the last run finished. A run counts as finished when it succeeds, fails, is cancelled or is paused, for example to wait for a manual task or a schedule. A change the run makes after such a pause starts a new burst. The maximum wait still applies, so a long-running automation cannot hold the event back beyond it.
 
 Changes made outside an automation, such as edits in epilot 360 or calls to the Entity API, use the quiet period only.
 
@@ -132,5 +132,7 @@ A debounced event carries a `_debounce` object next to the [common event fields]
 - **Events arrive later.** A debounced event is published at the earliest a quiet period after the last change, and at the latest a maximum wait after the first one. Choose the shortest times that cover your bursts when consumers need the change quickly.
 - **Intermediate states are not published.** A consumer receives the state at the end of the burst only. Do not debounce an event whose consumers need every single change, for example to keep an audit trail.
 - **A change that arrives while the event is being published is not lost.** It starts the next burst, which can produce one more event than the burst strictly needed.
-- **A deleted entity drops the pending event.** When the entity is deleted, or can no longer be loaded, before the event is due, no event is published for the burst.
+- **A deleted entity drops the pending event.** When the entity is deleted or moved to the trash, or can no longer be loaded, before the event is due, no event is published for the burst.
+- **Attribute values are checked again when the event is due.** For an event whose trigger filters attribute values, the burst is published when one of its changes matched through a watched attribute without a value filter, or when an attribute one of its changes set to an allowed value still holds an allowed value. Otherwise nothing is published, so a value that is set and reset within the quiet period produces no event.
 - **Settings are read when the event is due.** When the event is disabled or its automatic trigger is switched off during a burst, the pending event is dropped.
+- **A changed debounce setting applies to waiting bursts at once.** Turning debounce off publishes every waiting burst now as one event. A shorter quiet period publishes as soon as it has passed, a longer one waits longer. The maximum wait still counts from the first change of the burst.
