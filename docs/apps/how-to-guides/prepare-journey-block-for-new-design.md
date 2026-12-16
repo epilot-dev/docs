@@ -40,7 +40,7 @@ Commit your work, then run the codemod in the folder of your block:
 
 ```bash title="Preview and apply the changes"
 npx @epilot/concorde-to-spark --dry   # show what would change
-npx @epilot/concorde-to-spark         # rewrite the files under src/
+npx @epilot/concorde-to-spark         # rewrite the files under src/ and install what they need
 ```
 
 It rewrites these components:
@@ -55,6 +55,9 @@ It rewrites these components:
 | `RadioGroup`, `Radio` | `RadioGroup`, `Radio` | A Radio's `label` becomes a `label` element around it; `onChange`, `isDisabled`, `isRequired` |
 | `ToggleGroup`, `ToggleGroupItem`, `ToggleButton` | `ToggleGroup`, `Toggle` | `type` becomes `multiple`; a single choice still hands your code one value |
 | `Typography` | the HTML element with Spark UI's text classes | `as="h2" variant="secondary"` becomes `<h2 className="text-2xl font-bold text-gray-light">` |
+| `Tooltip` | `Tooltip`, `TooltipTrigger`, `TooltipContent` | The element inside becomes the trigger, `title` the content |
+| `Modal`, `ModalHeader`, `ModalContent`, `ModalActions` | `Dialog` and its parts | `onClose` runs when the dialog closes; `showCloseButton` becomes a close button |
+| `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverClose` | the same Spark UI parts | `asChild` becomes `render`; the arrow is removed |
 | `List`, `ListItem`, `ListItemContent`, `ListItemAdornment` | `List` and its parts | A row with `onClick` becomes a button; adornments become the leading or trailing part of the row |
 | `Menu`, `MenuItem`, `MenuItemContent`, `MenuItemAdornment` | `List` and its parts | Rendered as a list, without the arrow-key navigation of a listbox |
 | `Card` | `Card` | `variant` |
@@ -90,29 +93,21 @@ Everything the codemod cannot decide is reported, never guessed:
 
 ```text title="Example report"
 2 places to finish by hand:
-  src/Offer.tsx:3  Tooltip: Tooltip, TooltipTrigger and TooltipContent (@epilot/spark-ui/tooltip)
+  src/Offer.tsx:3  DatePicker: InputDate with a Calendar popover (@epilot/spark-ui/input-date, @epilot/spark-ui/calendar)
   src/ProviderAutocomplete.tsx:137  Autocomplete: triggerProps: Not supported by the generated Autocomplete; remove it or extend journey-autocomplete
 ```
 
-- A component whose Spark UI counterpart is built differently (`Modal`, `Dropdown`, `DatePicker`, `Tooltip`, …) keeps its Concorde import. The report names the Spark UI module to use instead.
+- A component whose Spark UI counterpart is built differently (`Dropdown`, `DatePicker`, `Accordion`, `Rating`, …) keeps its Concorde import. The report names the Spark UI module to use instead.
 - A prop without a Spark UI equivalent stays where it is, so your type check fails on that line instead of the block changing silently. The same goes for a prop the generated Autocomplete does not take, such as `isMulti` or `freeSolo`.
 - `ThemeProvider` stays as long as any Concorde component is left, because those components need it. Run the codemod again once they are gone.
+- A rebuilt dialog needs a `DialogTitle`, and its close button is named "Close"; the report points at both.
 - The generated Autocomplete names its icon buttons in English. Pass translated names with `clearLabel`, `openLabel` and `loadingLabel`.
 
 Concorde and Spark UI can live in one block while you finish. The [Spark UI documentation](https://spark-ui.epilot.io/docs/ui) has the API of every component.
 
 #### 3. Set up the build
 
-The report ends with the remaining steps:
-
-```bash title="Install Spark UI"
-npm install motion@^13
-npm install @epilot/spark-ui tailwindcss @tailwindcss/vite tw-animate-css
-```
-
-The report lists the exact commands for your block. A block with a NumberInput also needs `react-number-format`.
-
-Install `motion` first: Concorde depends on an older version, and npm cannot resolve both in one step.
+The codemod installs the packages your block now needs (Spark UI, Tailwind and, for a NumberInput, `react-number-format`) with your package manager. Pass `--no-install` to do that yourself; the report then lists the commands.
 
 Then add the Tailwind plugin to your Vite config and import the stylesheet once in your entry file:
 
