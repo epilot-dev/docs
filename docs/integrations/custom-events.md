@@ -199,7 +199,7 @@ stateDiagram-v2
 Three rules follow from this:
 
 - **A draft is not immutable.** It has no consumers yet, so `PUT /v1/events/{event_name}` replaces its whole definition. The event name is its identity and cannot change.
-- **Publishing freezes version 1.0.** After publishing, only the activation overlay — `enabled`, `auto_trigger`, `success_criteria` and [`debounce`](./event-debounce.md) — can change, through `PATCH /v1/events/{event_name}`.
+- **Publishing freezes version 1.0.** After publishing, only the activation overlay — `enabled`, `auto_trigger`, `success_criteria` and [`debounce`](./event-debounce.md) — can change, through `PATCH /v1/events/{event_name}`. A draft or deprecated event answers `409` to such a `PATCH`.
 - **Deprecation is one-way.** A deprecated event is disabled, never fires again, and cannot be restored.
 
 ### Status, `enabled` and `auto_trigger`
