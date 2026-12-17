@@ -83,9 +83,10 @@
           "enum": [
             "quiet_period",
             "max_wait",
-            "automations_finished"
+            "automations_finished",
+            "settings_changed"
           ],
-          "description": "What released the event: the quiet period after the last change, or the maximum wait since the first change"
+          "description": "What released the event: the quiet period after the last change, the maximum wait since the first change, the end of the automation executions that made the changes (wait_for_automations), or a change of the debounce setting that published the burst earlier than before"
         }
       },
       "required": [
