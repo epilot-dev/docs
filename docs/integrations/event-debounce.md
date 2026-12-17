@@ -26,7 +26,7 @@ The first matching change to an entity starts a **burst**. Every further matchin
 | `quiet_period` | No matching change arrived for the quiet period (`quiet_period_seconds`) after the last one. |
 | `max_wait` | The maximum wait (`max_wait_seconds`) has passed since the first change of the burst. An entity that keeps changing cannot hold the event back indefinitely. |
 | `automations_finished` | With [`wait_for_automations`](#wait-for-automations), the automation runs that made the burst's changes have all finished, and the quiet period has passed. |
-| `settings_changed` | The event's debounce setting was changed while the burst was waiting, and the new setting published it at once, earlier than the previous setting would have. See [Changing the setting](#changing-the-setting). |
+| `settings_changed` | The event's debounce setting was changed while the burst was waiting and published it at once: debounce was turned off, or the new setting published it earlier than the previous setting would have. See [Changing the setting](#changing-the-setting). |
 
 A burst belongs to one event and one entity: the entity that triggers the event, the root of its entity graph. Changes to different entities debounce independently, and so do different events watching the same entity. Only changes that match the event's trigger join a burst: the watched attributes, attribute values and purposes still apply to every change. An attribute value filter matches the value a change sets.
 
@@ -129,7 +129,7 @@ A changed debounce setting applies to the bursts that are already waiting, at on
 - A longer quiet period or maximum wait makes a burst wait longer.
 - Switching `wait_for_automations` off stops waiting for running automations.
 
-A burst that the change publishes right away, earlier than the previous setting would have, carries `_debounce.fired_by: settings_changed`. A burst that was due anyway keeps the reason that made it due (`quiet_period`, `max_wait` or `automations_finished`), and so does a burst published later by the new setting.
+Every burst published because debounce was turned off carries `_debounce.fired_by: settings_changed`. After any other change, a burst that the change publishes right away, earlier than the previous setting would have, carries `settings_changed`. A burst that was due anyway keeps the reason that made it due (`quiet_period`, `max_wait` or `automations_finished`), and so does a burst published later by the new setting.
 
 ## The `_debounce` metadata
 
@@ -165,6 +165,7 @@ A debounced event carries a `_debounce` object next to the [common event fields]
 
 - **Only automatic entity triggers are debounced.** The **Trigger Event** action of an automation and explicit triggers through `POST /v1/events/{event_name}:trigger` publish immediately, also for an event that has debounce set. They do not affect a pending debounced event, so both are published.
 - **Events arrive later.** A debounced event is published at the earliest a quiet period after the last change, and at the latest a maximum wait after the first one. Choose the shortest times that cover your bursts when consumers need the change quickly.
+- **A failed publication can delay the event beyond the maximum wait.** When publishing a debounced event fails, for example because its entity graph cannot be loaded, it is retried for up to about 15 minutes. The event then arrives later than the maximum wait. Further changes to the entity in that time wait for it and are published right after it as the next event, with their own `first_change_at`.
 - **Intermediate states are not published.** A consumer receives the state at the end of the burst only. Do not debounce an event whose consumers need every single change, for example to keep an audit trail.
 - **A change that arrives while the event is being published is not lost.** It starts the next burst, which can produce one more event than the burst strictly needed.
 - **A deleted entity drops the pending event.** When the entity is deleted or moved to the trash, or can no longer be loaded, before the event is due, no event is published for the burst.
