@@ -8,6 +8,10 @@ sidebar_position: 4
 
 Create custom interactive components for epilot's Journey Builder
 
+:::info New journey design coming soon
+Journeys are getting a new design, built on [Spark UI](https://spark-ui.epilot.io/docs/ui). Existing custom blocks keep working without changes. To make a block match the new design, see [Prepare a Journey block for the new journey design](../how-to-guides/prepare-journey-block-for-new-design.md).
+:::
+
 ## What Are Journey Blocks?
 
 Journey Blocks are the interactive components that make up customer journeys within the epilot platform. They're the building blocks that allow businesses to create seamless, engaging customer experiences from initial contact through completion of a process.
@@ -71,6 +75,10 @@ React offers several key advantages:
 - **Developer Experience**: Benefit from React's robust ecosystem and developer tools
 
 Using React with a web component wrapper gives you the best of both worlds: modern development experience and seamless integration with the Journey Builder.
+
+:::note
+Concorde is the component library of the current journey design. The new journey design is built on Spark UI. A block built with Concorde keeps working in both; [this guide](../how-to-guides/prepare-journey-block-for-new-design.md) shows how to move it to Spark UI.
+:::
 
 ### What your block receives
 
@@ -259,6 +267,13 @@ While custom blocks are framework-agnostic, you can reference epilot's UI compon
 
 - [Source Code](https://github.com/epilot-dev/concorde-elements)
 - [Storybook](https://portal.epilot.cloud/concorde-elements)
+
+### Spark UI (React), for the new journey design
+
+The new journey design is built on Spark UI:
+
+- [Documentation](https://spark-ui.epilot.io/docs/ui)
+- [Prepare a Journey block for the new journey design](../how-to-guides/prepare-journey-block-for-new-design.md)
 
 ### Documentation and Examples
 

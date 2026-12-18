@@ -9,6 +9,10 @@ description: "Reference of Concorde design tokens: the CSS variables for colors,
 
 Concorde is epilot's open-source component library for Journeys. [[GitHub](https://github.com/epilot-dev/concorde-elements)]
 
+:::info New journey design coming soon
+Journeys are getting a new design, built on Spark UI and switched on per journey. In a journey on the new design, the global tokens for the journey's colors, border radius and font keep working: custom CSS and custom blocks that set or read them still follow the journey's design. Developers of custom blocks: see [Prepare a Journey block for the new journey design](../apps/how-to-guides/prepare-journey-block-for-new-design.md).
+:::
+
 ## Concorde Global Tokens
 
 ### Main Colors

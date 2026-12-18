@@ -7,6 +7,10 @@ description: "Step-by-step guide to building a custom Journey block as an epilot
 
 ## How to build a custom Journey block
 
+:::info New journey design coming soon
+Journeys are getting a new design, built on Spark UI. A block built with this guide keeps working. See [Prepare a Journey block for the new journey design](./prepare-journey-block-for-new-design.md).
+:::
+
 ### Prerequisites
 - Understanding of the epilot platform, particularly what Journeys are and how they work. See the [Journeys documentation](/docs/journeys/journey-builder) for more information.
 
