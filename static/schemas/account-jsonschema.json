@@ -72,6 +72,11 @@
       "nullable": true,
       "description": "Tax ID"
     },
+    "tax_number": {
+      "type": "string",
+      "nullable": true,
+      "description": "Tax number"
+    },
     "tax_exemption": {
       "type": "boolean",
       "nullable": true,
