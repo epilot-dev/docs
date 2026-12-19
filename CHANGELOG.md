@@ -2,6 +2,12 @@
 
 This changelog covers breaking changes, new features, and significant updates to epilot's public APIs, including REST APIs, core entities, and core events.
 
+## 2026-12-11 Event Catalog API
+
+- [New] **Debounce entity triggers** — An event with an entity trigger can wait until the entity stops changing and is then published once, with the latest data, instead of once per change. Set per organization and event, for built-in and custom events.
+  - New optional `debounce` field (`quiet_period_seconds`, `max_wait_seconds`, `wait_for_automations`), accepted by `PATCH /v1/events/{event_name}` and returned wherever events are read; `null` switches debounce off
+  - Debounced events carry a new optional `_debounce` metadata field (`changes`, `first_change_at`, `last_change_at`, `fired_by`)
+
 ## 2026-11-27 Entity API
 
 - [Breaking] **Reserved activity types rejected** — `POST /v1/entity/activity` now returns `400` when `type` is one of the activity types the Entity API creates itself: `EntityCreated`, `EntityUpdated`, `EntityDeleted`, `EntitySoftDeleted`, `EntityRestored`, `RelationsAdded`, `RelationsRemoved`, `RelationsSoftDeleted`, `RelationsRestored`, and `RelationsDeleted`. Integrations that post these types to add feed entries need to use a custom activity type instead.
