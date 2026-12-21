@@ -269,6 +269,11 @@ module.exports = {
           id: 'apps/how-to-guides/build-a-custom-jb',
           label: 'Build a custom journey block',
         },
+        {
+          type: 'doc',
+          id: 'apps/how-to-guides/prepare-journey-block-for-new-design',
+          label: 'Prepare a journey block for the new design',
+        },
       ],
     },
   ],
