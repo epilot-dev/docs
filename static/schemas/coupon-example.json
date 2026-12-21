@@ -12,12 +12,24 @@
   "name": "string",
   "description": "string",
   "type": "percentage",
+  "tier_model": "standard",
   "percentage_value": "string",
   "fixed_value_currency": "EUR",
   "fixed_value_decimal": "123.45",
   "fixed_value": 0,
+  "unit": "",
   "category": "string",
   "cashback_period": "string",
+  "tiers": [
+    {
+      "up_to": 100,
+      "flat_fee_amount": 1000,
+      "flat_fee_amount_decimal": "10.00",
+      "unit_amount": 500,
+      "unit_amount_decimal": "5.00",
+      "display_mode": "hidden"
+    }
+  ],
   "active": true,
   "prices": {
     "$relation": [

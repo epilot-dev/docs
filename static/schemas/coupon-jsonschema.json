@@ -67,6 +67,16 @@
       "nullable": true,
       "description": "Type"
     },
+    "tier_model": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "tiered_flatfee",
+        null
+      ],
+      "nullable": true,
+      "description": "Tier model"
+    },
     "percentage_value": {
       "type": "string",
       "nullable": true,
@@ -85,7 +95,29 @@
     "fixed_value": {
       "type": "number",
       "nullable": true,
-      "description": "Value (€)"
+      "description": "Currency"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "",
+        "m",
+        "m2",
+        "cubic-meter",
+        "cubic-meter-h",
+        "l",
+        "ls",
+        "a",
+        "kva",
+        "w",
+        "kw",
+        "kwh",
+        "wp",
+        "kwp",
+        null
+      ],
+      "nullable": true,
+      "description": "Unit"
     },
     "category": {
       "type": "string",
@@ -96,6 +128,14 @@
       "type": "string",
       "nullable": true,
       "description": "When should it be applied?"
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PriceTier"
+      },
+      "nullable": true,
+      "description": "Tiers"
     },
     "active": {
       "type": "boolean",
@@ -268,6 +308,48 @@
           }
         }
       }
+    },
+    "PriceTier": {
+      "type": "object",
+      "description": "Price tier for tiered pricing",
+      "properties": {
+        "up_to": {
+          "type": "number",
+          "nullable": true,
+          "example": 100,
+          "description": "Up to quantity for this tier (null for infinity)"
+        },
+        "flat_fee_amount": {
+          "type": "number",
+          "example": 1000,
+          "description": "Flat fee amount in cents"
+        },
+        "flat_fee_amount_decimal": {
+          "type": "string",
+          "example": "10.00",
+          "description": "Flat fee amount as decimal string"
+        },
+        "unit_amount": {
+          "type": "number",
+          "example": 500,
+          "description": "Unit amount in cents"
+        },
+        "unit_amount_decimal": {
+          "type": "string",
+          "example": "5.00",
+          "description": "Unit amount as decimal string"
+        },
+        "display_mode": {
+          "$ref": "#/definitions/PriceTierDisplayMode"
+        }
+      }
+    },
+    "PriceTierDisplayMode": {
+      "type": "string",
+      "enum": [
+        "hidden",
+        "on_request"
+      ]
     }
   }
 }
