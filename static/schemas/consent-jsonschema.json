@@ -94,7 +94,7 @@
       "type": "string",
       "format": "date-time",
       "nullable": true,
-      "description": "Text Last Changed: When the consent text was last changed. Set by consent-api."
+      "description": "Text Last Changed: When the consent text was last edited, whether published or not. Set by consent-api."
     },
     "double_opt_in": {
       "type": "boolean",
@@ -110,6 +110,27 @@
       "type": "string",
       "nullable": true,
       "description": "Reminder Email Template: Id of the email template that reminds the customer to confirm"
+    },
+    "active_version_name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Version: Name of the version customers see, the one published last. Set by consent-api."
+    },
+    "active_version_published_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "description": "Version Published: When the version customers see was published. Set by consent-api."
+    },
+    "active_version": {
+      "type": "number",
+      "nullable": true,
+      "description": "Version Number: Number of the version customers see. Set by consent-api."
+    },
+    "has_unpublished_changes": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Unpublished Changes: Whether name or text differ from the version customers see. Set by consent-api."
     },
     "_files": {
       "$ref": "#/definitions/BaseRelation"

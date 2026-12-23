@@ -17,6 +17,10 @@
   "double_opt_in": true,
   "confirmation_email_template_id": "string",
   "reminder_email_template_id": "string",
+  "active_version_name": "string",
+  "active_version_published_at": "1970-01-01T00:00:00.000Z",
+  "active_version": 0,
+  "has_unpublished_changes": true,
   "_files": {
     "$relation": [
       {
