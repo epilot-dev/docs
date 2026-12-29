@@ -520,6 +520,12 @@
         "primary": {
           "$ref": "#/definitions/WorkflowInEntity"
         },
+        "board_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "board_refs": {
           "type": "array",
           "items": {

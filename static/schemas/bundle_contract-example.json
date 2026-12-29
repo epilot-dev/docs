@@ -180,6 +180,9 @@
       ],
       "closing_reason_description": "string"
     },
+    "board_keys": [
+      "string"
+    ],
     "board_refs": [
       "string"
     ]
