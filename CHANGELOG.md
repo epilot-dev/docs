@@ -2,6 +2,19 @@
 
 This changelog covers breaking changes, new features, and significant updates to epilot's public APIs, including REST APIs, core entities, and core events.
 
+## YYYY-MM-DD Consent API, Entity API, Contact Entity
+
+- [New] **Consent definitions** — Organizations can define the consents they collect, one per topic and channel, each with its own legal text, versions and double opt-in settings. Consents that already exist keep working as before. See the [Consent guide](https://docs.epilot.io/docs/data-governance/consent).
+  - New endpoints under `/v1/consent/definitions` to list, create, read, update, publish, archive, unarchive and delete definitions, and to read their versions
+  - New `GET /v1/consent/contacts/{contact_id}/changes` endpoint with the audit trail of a contact's consents
+  - New permission grants `consent:definition:view` and `consent:definition:edit`
+- [New] **Consents as a writable contact attribute** — Every published definition has a consent attribute on the contact, `consent_<topic>_<channel>`, that is written like any other attribute.
+  - Accepts `true`, `false`, `active`, `pending`, `declined`, `unknown`, or an object with `status`, `source`, `source_id`, `identifier` and `updated_at`
+  - Writing `pending` sends the definition's confirmation email when double opt-in is on
+  - Accepted as a column in `POST /v1/entity:import`
+- [Deprecated] **`POST /v1/consent/publish`** — For consents that belong to a definition, write the value to the contact through the Entity API instead. Existing calls keep working. Built-in consents without a `definition_id` still use this endpoint.
+  - The response has a new field `contacts_found` for topics that belong to a definition
+
 ## 2026-11-27 Entity API
 
 - [Breaking] **Reserved activity types rejected** — `POST /v1/entity/activity` now returns `400` when `type` is one of the activity types the Entity API creates itself: `EntityCreated`, `EntityUpdated`, `EntityDeleted`, `EntitySoftDeleted`, `EntityRestored`, `RelationsAdded`, `RelationsRemoved`, `RelationsSoftDeleted`, `RelationsRestored`, and `RelationsDeleted`. Integrations that post these types to add feed entries need to use a custom activity type instead.
