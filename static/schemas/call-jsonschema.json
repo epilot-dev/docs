@@ -507,6 +507,12 @@
       "properties": {
         "primary": {
           "$ref": "#/definitions/WorkflowInEntity"
+        },
+        "board_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": {

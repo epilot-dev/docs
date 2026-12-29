@@ -167,7 +167,10 @@
         }
       ],
       "closing_reason_description": "string"
-    }
+    },
+    "board_refs": [
+      "string"
+    ]
   },
   "_files": {
     "$relation": [

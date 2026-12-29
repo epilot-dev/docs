@@ -233,7 +233,10 @@
         }
       ],
       "closing_reason_description": "string"
-    }
+    },
+    "board_refs": [
+      "string"
+    ]
   },
   "consents": {
     "_isValid": true
