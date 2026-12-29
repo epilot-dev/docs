@@ -794,22 +794,54 @@ A read-only field whose value is derived from other attributes using a Handlebar
 
 ### Consent
 
-Tracks GDPR consent with opt-in/opt-out events and audit trail.
+Holds a contact's consent, for example to receive a newsletter by email. epilot creates these attributes; you don't add them to a schema yourself.
 
 ```json title="Schema definition"
 {
   "type": "consent",
-  "name": "marketing_consent",
-  "label": "Marketing Consent",
-  "topic": "EMAIL_MARKETING",
-  "identifiers": ["email"]
+  "name": "consent_pv_newsletter_email",
+  "label": "PV newsletter (Email)",
+  "definition_id": "5c1f0a46-4fb4-4e0e-9e9f-3b3f2c1d7a10"
 }
 ```
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `topic` | `string` | **Required.** The consent topic (e.g. `"EMAIL_MARKETING"`) |
-| `identifiers` | `string[]` | Entity attributes used as consent identifiers (e.g. `["email"]`) |
+| `definition_id` | `string` | The consent definition the attribute belongs to. Missing on built-in consent attributes that use the event-based model |
+| `topic` | `string` | The consent topic of an event-based attribute (e.g. `"EMAIL_MARKETING"`) |
+| `identifiers` | `string[]` | Entity attributes used as identifiers of an event-based attribute (e.g. `["email"]`) |
+
+#### With a `definition_id`
+
+```json title="Stored value"
+{
+  "status": "active",
+  "definition_id": "5c1f0a46-4fb4-4e0e-9e9f-3b3f2c1d7a10",
+  "definition_version": 3,
+  "source": "journey",
+  "source_id": "0e4f2a26-14f0-4ada-9294-a7d7a0b9b214",
+  "identifier": "jane.doe@example.com",
+  "updated_at": "2027-01-20T10:00:00.000Z"
+}
+```
+
+`status` is `active`, `pending`, `declined` or `unknown`. A contact without a value has never answered.
+
+Write it as a shorthand: `true` (`active`), `false` (`declined`) or a status. `null` clears it. epilot fills in the other fields.
+
+```json title="PATCH /v1/entity/contact/{id}"
+{
+  "consent_pv_newsletter_email": true
+}
+```
+
+:::caution
+Writing `pending` can send the person a confirmation email. Writing `active` sends nothing, and your organization is responsible for the proof. See [Consent](/docs/data-governance/consent#what-active-and-pending-mean-when-you-write-them).
+:::
+
+#### Without a `definition_id`
+
+The value is calculated from consent events. Change it with [`POST /v1/consent/publish`](/api/consent), not by writing the attribute.
 
 <details>
 <summary>Stored value example</summary>
@@ -838,7 +870,7 @@ Tracks GDPR consent with opt-in/opt-out events and audit trail.
 
 </details>
 
-See [Consent API](/api/consent) for managing consent programmatically.
+See [Consent](/docs/data-governance/consent) for the full model, including CSV import and the definition API.
 
 ### Purpose
 

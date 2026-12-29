@@ -330,6 +330,15 @@ System metadata fields (`_id`, `_title`, `_org`, `_schema`, `_created_at`, `_upd
 | `event_catalog:view` | View event catalog |
 | `event_catalog:manage` | Manage event catalog |
 
+## Consent
+
+| Action | Description |
+|---|---|
+| `consent:definition:view` | View consent definitions and their versions |
+| `consent:definition:edit` | Create, edit, publish, archive and delete consent definitions |
+
+Access tokens also need `role:view` to use these grants. See [Consent](/docs/data-governance/consent#permissions).
+
 ## Data Management
 
 | Action | Description |
