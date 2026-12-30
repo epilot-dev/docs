@@ -2,11 +2,11 @@
 
 This changelog covers breaking changes, new features, and significant updates to epilot's public APIs, including REST APIs, core entities, and core events.
 
-## 2026-12-11 Event Catalog API
+## 2026-12-30 Event Catalog API
 
-- [New] **Debounce entity triggers** — An event with an entity trigger can wait until the entity stops changing and is then published once, with the latest data, instead of once per change. Set per organization and event, for built-in and custom events.
-  - New optional `debounce` field (`quiet_period_seconds`, `max_wait_seconds`, `wait_for_automations`), accepted by `PATCH /v1/events/{event_name}` and returned wherever events are read; `null` switches debounce off
-  - Debounced events carry a new optional `_debounce` metadata field (`changes`, `first_change_at`, `last_change_at`, `fired_by`)
+- [New] **Bundle rapid entity changes** — [Configure bundling](/docs/integrations/event-debounce) to receive one event with the latest data when several updates affect the same entity. You can enable it per organization for core and published custom events with an entity trigger.
+  - Set `debounce` on `PATCH /v1/events/{event_name}` with `quiet_period_seconds`, optional `max_wait_seconds` and optional `wait_for_automations`. Send `null` to turn bundling off.
+  - Events published through bundled entity triggers include `_debounce` with `changes`, `first_change_at`, `last_change_at` and `fired_by`.
 
 ## 2026-11-27 Entity API
 

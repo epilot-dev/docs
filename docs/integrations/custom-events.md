@@ -16,8 +16,8 @@ This matters because a built-in event cannot read attributes that only your orga
 | Defined by | epilot | Your organization |
 | Visible to | Every organization | Your organization only |
 | Payload fields | Fixed by epilot | Authored by you, projected from entity data |
-| Versions | Multiple versions, with downgrade chains | Fixed at `1.0` |
-| Definition changes | Released by epilot | Immutable after publishing |
+| Versions | Multiple versions, with downgrade chains | Starts at `1.0`. You can publish [new versions](#change-a-custom-event). |
+| Definition changes | Released by epilot | Publish a new version to change the definition |
 | `event_origin` | `builtin` | `custom` |
 | Tagged | `builtin` | `custom` |
 
@@ -25,7 +25,7 @@ Built-in names always win a collision: an event name already used by a built-in 
 
 ## Anatomy of a custom event
 
-A custom event definition has four parts. The [Event Catalog API](/api/event-catalog) stores them together as one immutable definition.
+A custom event definition has four parts. The [Event Catalog API](/api/event-catalog) stores them together as one definition per version.
 
 ### Root entity
 
@@ -131,7 +131,7 @@ A custom event needs at least one trigger source. They combine freely, except wh
 
 Purposes are filtered by **stable taxonomy classification IDs** (`purpose_filters`), not by classification names, so renaming a classification does not break the trigger. Each filter also carries a `display_name` snapshot for display.
 
-When one business change is written as several entity updates, an entity trigger fires once per update. [Debounce](./event-debounce.md) waits until the entity stops changing and publishes the event once, with the latest data.
+After publishing, you can [bundle rapid entity changes](./event-debounce.md) to send one event with the latest data. Explicit API and Automation triggers still fire immediately.
 
 Setting `automation_trigger_only: true` restricts triggering to Automation with durable delivery and strict entity-readiness checks. It requires `automation_trigger: true`, `api_trigger: false`, no `entity_operation`, and an `automation_trigger_seed_node` naming a `cardinality: one` graph node.
 
@@ -166,7 +166,9 @@ A custom event payload is assembled in this order, with later parts overriding e
 }
 ```
 
-`_event_source` is `entity` for entity-change triggers, and the caller's `_trigger_source_type` (default `api`) for explicit triggers. The `operation` / `trigger_entity` / `activity_id` / `activity_type` block is present only for entity-change triggers. A [debounced](./event-debounce.md) event also carries `_debounce`. See [Core Events](./core-events.md#common-event-fields) for the common metadata fields.
+`_event_source` is `entity` for entity-change triggers, and the caller's `_trigger_source_type` (default `api`) for explicit triggers. The `operation` / `trigger_entity` / `activity_id` / `activity_type` block is present only for entity-change triggers. See [Core Events](./core-events.md#common-event-fields) for the common metadata fields.
+
+Events published through a bundled entity trigger include [`_debounce` metadata](./event-debounce.md#read-the-published-event), even when only one change matched.
 
 ## Build a custom event in epilot 360
 
@@ -193,13 +195,14 @@ stateDiagram-v2
 | State | `event_status` | Fires? | What you can do |
 |---|---|---|---|
 | **Draft** | `draft` | No | Edit the whole definition, preview it, publish it, or discard it. Not offered to webhooks or automations. |
-| **Active** | `active` | Yes | Enable/disable it and pause its automatic trigger. The definition itself is immutable. |
+| **Active** | `active` | Yes | Change activation settings or prepare a new version while the current version stays live. |
 | **Deprecated** | `deprecated` | Never again | Read the definition and its event history. The name stays reserved and cannot be reused. |
 
-Three rules follow from this:
+### Change a custom event
 
-- **A draft is not immutable.** It has no consumers yet, so `PUT /v1/events/{event_name}` replaces its whole definition. The event name is its identity and cannot change.
-- **Publishing freezes version 1.0.** After publishing, only the activation overlay — `enabled`, `auto_trigger`, `success_criteria` and [`debounce`](./event-debounce.md) — can change, through `PATCH /v1/events/{event_name}`. A draft or deprecated event answers `409` to such a `PATCH`.
+- **Edit the initial draft.** Use `PUT /v1/events/{event_name}` to replace its definition. The event name stays the same.
+- **Change settings without publishing a new version.** Use `PATCH /v1/events/{event_name}` to update `enabled`, `auto_trigger`, `success_criteria` or [`debounce`](./event-debounce.md) on the live version. A draft or deprecated event returns `409 Conflict`.
+- **Change the definition.** Each published version is immutable. Use `PUT /v1/events/{event_name}/version_draft` to prepare a new version, then `POST /v1/events/{event_name}/version_draft:publish` to publish it.
 - **Deprecation is one-way.** A deprecated event is disabled, never fires again, and cannot be restored.
 
 ### Status, `enabled` and `auto_trigger`
@@ -250,7 +253,7 @@ Two integrations, in both directions:
 
 ## Build a custom event with the API
 
-Every call below — creating, previewing, publishing, triggering and deprecating — requires the `event_catalog:manage` [grant action](/docs/auth/grant-actions). Reading event definitions requires `event_catalog:view`.
+Creating, previewing, publishing, triggering and deprecating a custom event require the `event_catalog:manage` [grant action](/docs/auth/grant-actions). Reading event definitions requires `event_catalog:view_definitions`.
 
 ### 1. Create the draft
 
@@ -394,7 +397,7 @@ This is a soft deprecation: the event is disabled and never fires again, while i
 
 These are owned by the platform and cannot be used as payload field names, nor written by a JSONata mapping:
 
-`_org_id`, `_event_time`, `_event_id`, `_event_name`, `_event_version`, `_event_source`, `_ack_id`, `_downgrades`, `operation`, `trigger_entity`, `activity_id`, `activity_type`
+`_org_id`, `_event_time`, `_event_id`, `_event_name`, `_event_version`, `_event_source`, `_ack_id`, `_downgrades`, `_debounce`, `operation`, `trigger_entity`, `activity_id`, `activity_type`
 
 Any name starting with `_event_` is reserved as well.
 
@@ -415,7 +418,6 @@ Validation failures return `400` with `issues`: one `{ "path", "message" }` entr
 
 ## Current limitations
 
-- Custom events are fixed at version `1.0`, and a published definition cannot be edited. To change one, publish a new event and deprecate the old one.
 - Entity triggers cover `createEntity` and `updateEntity` only.
 - Attachment fields (`event_attachments`) are built-in only.
 - Payload fields are flat: a nested object or array is passed through whole from an entity attribute rather than authored item by item.
