@@ -30,6 +30,8 @@ All events include these fields:
 - `_event_version`: Schema version number
 - `_event_source`: Source that triggered the event
 
+Events published through a [bundled entity trigger](./event-debounce.md) also carry `_debounce`. It tells you how many changes matched and why the event fired. Explicit API and Automation triggers omit this field.
+
 ### Event Consumers
 
 Published events can be consumed in several ways:
